@@ -1,0 +1,35 @@
+package it.bitrule.chorpi.playtime.listener;
+
+import cn.nukkit.Player;
+import cn.nukkit.event.EventHandler;
+import cn.nukkit.event.Listener;
+import cn.nukkit.event.player.PlayerQuitEvent;
+import it.bitrule.chorpi.playtime.profile.PrizeProfile;
+import it.bitrule.chorpi.playtime.registry.ProfileRegistry;
+import it.bitrule.miwiklark.common.Miwiklark;
+import it.bitrule.stray.common.utils.concurrency.Promise;
+import lombok.NonNull;
+
+public final class PlayerQuitListener implements Listener {
+
+    /**
+     * Called when a player quits the server
+     * @param ev
+     *
+     */
+    @EventHandler
+    public void onPlayerQuitEvent(@NonNull PlayerQuitEvent ev) {
+        Player player = ev.getPlayer();
+
+        PrizeProfile profile = ProfileRegistry.getInstance()
+                .getUnsafeProfile(player.getLoginChainData().getXUID())
+                .orElse(null);
+        if (profile == null) return;
+
+        ProfileRegistry.getInstance()
+                .getUnsafeTimestampJoined(profile.getIdentifier())
+                .ifPresent(timestampJoined -> profile.setSecondsPlayed(profile.getSecondsPlayed() + ((System.currentTimeMillis() - timestampJoined) / 1000L)));
+
+        Promise.runAsync(() -> Miwiklark.getRepository(PrizeProfile.class).save(profile));
+    }
+}

@@ -20,12 +20,16 @@ repositories {
 }
 
 dependencies {
-    compileOnly(libs.annotations.get())
-
+    compileOnly(libs.mot.get())
     compileOnly(libs.lombok.get())
-    annotationProcessor(libs.lombok.get())
+    compileOnly(libs.menuapi.get())
+    compileOnly(libs.miwiklark.get())
+    compileOnly(libs.annotations.get())
+    compileOnly(libs.stray.common.get())
+    compileOnly(libs.fakeinventories.get())
 
     testCompileOnly(libs.lombok.get())
+    annotationProcessor(libs.lombok.get())
     testAnnotationProcessor(libs.lombok.get())
 }
 
@@ -62,7 +66,7 @@ java {
 }
 
 nukkit {
-    main = "it.bitrule.phoenix.Phoenix"
+    main = "it.bitrule.chorpi.playtime.PrizesPlugin"
     api = ["1.0.0"]
     version = "${project.version}"
     authors = ["bitrule"]

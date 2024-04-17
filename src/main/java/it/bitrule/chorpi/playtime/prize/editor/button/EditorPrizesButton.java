@@ -1,0 +1,49 @@
+package it.bitrule.chorpi.playtime.prize.editor.button;
+
+import cn.nukkit.Player;
+import cn.nukkit.item.Item;
+import it.bitrule.chorpi.playtime.prize.Prize;
+import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
+import it.bitrule.menuapi.object.buttons.Button;
+import it.bitrule.menuapi.object.buttons.ButtonClickable;
+import it.bitrule.menuapi.object.buttons.ButtonDraggable;
+import it.bitrule.menuapi.object.buttons.ButtonDroppable;
+import it.bitrule.menuapi.object.viewer.MenuViewer;
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor @Getter
+public final class EditorPrizesButton implements Button, ButtonClickable, ButtonDroppable, ButtonDraggable {
+
+    private final int slot;
+    private final @NonNull Prize prize;
+
+    @Override
+    public @NonNull Item toNukkitItem(@NonNull Player player) {
+        Item representativeItem = this.prize.getRepresentativeItem().clone();
+
+        representativeItem.setCustomName(TranslationKeys.EDITOR_PRIZE_ITEM_NAME.build(this.prize.getName()));
+        representativeItem.setLore(TranslationKeys.EDITOR_PRIZE_ITEM_LORE.build(this.prize.getName()));
+
+        return representativeItem;
+    }
+
+    @Override
+    public boolean onClick(@NonNull MenuViewer menuViewer, @NonNull InventoryClickEvent ev) {
+        // TODO: Open the options editor for this prize
+        return false;
+    }
+
+    @Override
+    public boolean onDrag(Player player, @NonNull Item sourceItem) {
+        // TODO: Change the representative item of the prize
+        return false;
+    }
+
+    @Override
+    public boolean onDrop(@NonNull MenuViewer viewer) {
+        // TODO: Remove the prize
+        return false;
+    }
+}
