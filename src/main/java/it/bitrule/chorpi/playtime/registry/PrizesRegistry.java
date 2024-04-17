@@ -21,6 +21,15 @@ public final class PrizesRegistry {
     }
 
     /**
+     * Register a new prize into the registry
+     *
+     * @param prize the prize to register
+     */
+    public void registerNewPrize(@NonNull Prize prize) {
+        this.prizes.put(prize.getName().toLowerCase(), prize);
+    }
+
+    /**
      * Get a prize by name
      *
      * @param name the name of the prize

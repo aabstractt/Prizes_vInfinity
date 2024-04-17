@@ -14,8 +14,7 @@ public final class PlayerQuitListener implements Listener {
 
     /**
      * Called when a player quits the server
-     * @param ev
-     *
+     * @param ev The event
      */
     @EventHandler
     public void onPlayerQuitEvent(@NonNull PlayerQuitEvent ev) {
