@@ -30,6 +30,8 @@ public final class PlayerQuitListener implements Listener {
                 .getUnsafeTimestampJoined(profile.getIdentifier())
                 .ifPresent(timestampJoined -> profile.setSecondsPlayed(profile.getSecondsPlayed() + ((System.currentTimeMillis() - timestampJoined) / 1000L)));
 
+        ProfileRegistry.getInstance().unloadProfile(profile.getIdentifier());
+
         Promise.runAsync(() -> Miwiklark.getRepository(PrizeProfile.class).save(profile));
     }
 }

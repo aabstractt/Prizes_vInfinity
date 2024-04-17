@@ -18,12 +18,22 @@ public final class ProfileRegistry {
     /**
      * Register a new profile
      *
-     * @param profile
+     * @param profile the profile to register
      */
     public void registerNewProfile(@NonNull PrizeProfile profile) {
         this.profiles.put(profile.getIdentifier(), profile);
 
         this.timestampsJoined.put(profile.getIdentifier(), System.currentTimeMillis());
+    }
+
+    /**
+     * Unload the cache of a profile
+     *
+     * @param identifier the identifier of the profile
+     */
+    public void unloadProfile(@NonNull String identifier) {
+        this.profiles.remove(identifier);
+        this.timestampsJoined.remove(identifier);
     }
 
     /**
