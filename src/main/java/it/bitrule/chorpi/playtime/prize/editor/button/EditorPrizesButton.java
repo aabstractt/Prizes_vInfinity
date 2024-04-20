@@ -23,10 +23,10 @@ public final class EditorPrizesButton implements Button, ButtonClickable, Button
 
     @Override
     public @NonNull Item toNukkitItem(@NonNull Player player) {
-        Item representativeItem = this.prize.getRepresentativeItem().clone();
+        Item representativeItem = this.prize.getRepresentativeUnlockedItem().clone();
 
-        representativeItem.setCustomName(TranslationKeys.EDITOR_PRIZE_ITEM_NAME.build(this.prize.getName()));
-        representativeItem.setLore(TranslationKeys.EDITOR_PRIZE_ITEM_LORE.build(this.prize.getName()));
+        representativeItem.setCustomName(TranslationKeys.EDITOR_PRIZE_ITEM_NAME.build(this.prize.getIdentifier().toString()));
+        representativeItem.setLore(TranslationKeys.EDITOR_PRIZE_ITEM_LORE.build());
 
         return representativeItem;
     }
@@ -38,7 +38,7 @@ public final class EditorPrizesButton implements Button, ButtonClickable, Button
 
         EditorRegistry.getInstance().registerEditingPrize(
                 source.getLoginChainData().getXUID(),
-                this.prize.getName()
+                this.prize.getIdentifier()
         );
 
         EditorRegistry.getInstance()

@@ -14,6 +14,7 @@ import it.bitrule.menuapi.object.buttons.ButtonClickable;
 import it.bitrule.menuapi.object.input.InputWrapper;
 import it.bitrule.menuapi.object.viewer.MenuViewer;
 import it.bitrule.menuapi.object.viewer.SessionMenu;
+import it.bitrule.stray.common.utils.date.DateUtils;
 import lombok.Data;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
@@ -31,7 +32,9 @@ public final class PlayTimeOptionButton implements Button, ButtonClickable {
         EditorRegistry.getInstance()
                 .getUnsafeEditingPrize(player.getLoginChainData().getXUID())
                 .ifPresentOrElse(
-                        prize -> item.setLore(TranslationKeys.EDITOR_OPTION_PLAY_TIME_ITEM_LORE.build(prize.getSecondsNeeded())),
+                        prize -> item.setLore(TranslationKeys.EDITOR_OPTION_PLAY_TIME_ITEM_LORE.build(
+                                prize.getSecondsNeeded() > 0 ? DateUtils.parseMillis(prize.getSecondsNeeded() * 1000L) : "None"
+                        )),
                         () -> item.setLore(TextFormat.colorize("&r&cNo prize selected"))
                 );
 
@@ -74,8 +77,9 @@ public final class PlayTimeOptionButton implements Button, ButtonClickable {
                         return true;
                     }
 
-                    int secondsNeeded = inputHandler.asInt(-1);
-                    if (secondsNeeded < 1) {
+                    long millis = DateUtils.parseFromInput(textRaw);
+                    long secondsNeeded = millis > 1000L ? millis / 1000L : 0L;
+                    if (secondsNeeded == 0L) {
                         source.sendMessage(TextFormat.RED + "The seconds needed must be greater than 0");
 
                         return false;
@@ -89,7 +93,7 @@ public final class PlayTimeOptionButton implements Button, ButtonClickable {
                             slot
                     );
 
-                    source.sendMessage(TextFormat.GREEN + "The seconds needed has been set to " + secondsNeeded);
+                    source.sendMessage(TextFormat.GREEN + "The seconds needed has been set to " + DateUtils.parseMillis(millis));
 
                     return true;
                 }

@@ -3,12 +3,14 @@ package it.bitrule.chorpi.playtime.registry;
 import it.bitrule.chorpi.playtime.prize.Prize;
 import it.bitrule.chorpi.playtime.prize.editor.MainPrizesEditorMenu;
 import it.bitrule.chorpi.playtime.prize.editor.OptionsPrizeEditorMenu;
+import it.bitrule.chorpi.playtime.prize.editor.PreviewPrizeEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 
 public final class EditorRegistry {
 
@@ -19,7 +21,7 @@ public final class EditorRegistry {
      * Key: the player identifier
      * Value: the prize name
      */
-    private final @NonNull Map<String, String> prizesEditing = new HashMap<>();
+    private final @NonNull Map<String, UUID> prizesEditing = new HashMap<>();
     /**
      * The main prizes editor menu
      */
@@ -28,6 +30,10 @@ public final class EditorRegistry {
      * The options prize editor menu
      */
     @Getter private final @NonNull OptionsPrizeEditorMenu optionsPrizeEditorMenu = new OptionsPrizeEditorMenu();
+    /**
+     * The preview prize editor menu
+     */
+    @Getter private final @NonNull PreviewPrizeEditorMenu previewPrizeEditorMenu = new PreviewPrizeEditorMenu();
 
     /**
      * Adjust the internal state of the editor registry
@@ -35,16 +41,17 @@ public final class EditorRegistry {
     public void adjustIntern() {
         this.mainPrizesEditorMenu.adjustIntern();
         this.optionsPrizeEditorMenu.adjustIntern();
+        this.previewPrizeEditorMenu.adjustIntern();
     }
 
     /**
      * Register the editing of a prize
      *
      * @param sourceXuid the player identifier
-     * @param prizeName the prize name
+     * @param prizeIdentifier the prize identifier
      */
-    public void registerEditingPrize(@NonNull String sourceXuid, @NonNull String prizeName) {
-        this.prizesEditing.put(sourceXuid, prizeName);
+    public void registerEditingPrize(@NonNull String sourceXuid, @NonNull UUID prizeIdentifier) {
+        this.prizesEditing.put(sourceXuid, prizeIdentifier);
     }
 
     /**
@@ -64,6 +71,6 @@ public final class EditorRegistry {
      */
     public @NonNull Optional<Prize> getUnsafeEditingPrize(@NonNull String sourceXuid) {
         return Optional.ofNullable(this.prizesEditing.get(sourceXuid))
-                .flatMap(prizeName -> PrizesRegistry.getInstance().getUnsafePrize(prizeName));
+                .flatMap(prizeIdentifier -> PrizesRegistry.getInstance().getUnsafePrize(prizeIdentifier));
     }
 }

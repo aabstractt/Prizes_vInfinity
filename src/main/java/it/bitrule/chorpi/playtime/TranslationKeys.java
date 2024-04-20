@@ -12,10 +12,16 @@ import java.util.List;
 public enum TranslationKeys {
 
     EDITOR_PRIZE_ITEM_NAME("editor.representative-item.name", "name"),
-    EDITOR_PRIZE_ITEM_LORE("editor.representative-item.lore", "lore"),
+    EDITOR_PRIZE_ITEM_LORE("editor.representative-item.lore"),
 
-    EDITOR_OPTION_CLAIMED_ITEM_NAME("editor.claimed-option-item.name"),
-    EDITOR_OPTION_CLAIMED_ITEM_LORE("editor.claimed-option-item.lore"),
+    EDITOR_OPTION_PRIZE_LOCKED_ITEM_NAME("editor.prize-locked-item.name"),
+    EDITOR_OPTION_PRIZE_LOCKED_ITEM_LORE("editor.prize-locked-item.lore"),
+
+    EDITOR_OPTION_PRIZE_UNLOCKED_ITEM_NAME("editor.prize-unlocked-item.name"),
+    EDITOR_OPTION_PRIZE_UNLOCKED_ITEM_LORE("editor.prize-unlocked-item.lore"),
+
+    EDITOR_OPTION_PRIZE_CLAIMED_ITEM_NAME("editor.prize-claimed-item.name"),
+    EDITOR_OPTION_PRIZE_CLAIMED_ITEM_LORE("editor.prize-claimed-item.lore"),
 
     EDITOR_OPTION_DISPLAY_NAME_ITEM_NAME("editor.display-name-option-item.name"),
     EDITOR_OPTION_DISPLAY_NAME_ITEM_LORE("editor.display-name-option-item.lore", "current"),

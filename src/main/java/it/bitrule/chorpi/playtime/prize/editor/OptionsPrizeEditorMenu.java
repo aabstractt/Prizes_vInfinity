@@ -2,11 +2,10 @@ package it.bitrule.chorpi.playtime.prize.editor;
 
 import cn.nukkit.Player;
 import cn.nukkit.inventory.InventoryType;
-import it.bitrule.chorpi.playtime.prize.editor.button.options.CommandsOptionButton;
-import it.bitrule.chorpi.playtime.prize.editor.button.options.DisplayNameOptionButton;
-import it.bitrule.chorpi.playtime.prize.editor.button.options.ItemClaimedOptionButton;
-import it.bitrule.chorpi.playtime.prize.editor.button.options.PlayTimeOptionButton;
+import cn.nukkit.item.ItemBed;
+import it.bitrule.chorpi.playtime.prize.editor.button.options.*;
 import it.bitrule.chorpi.playtime.registry.EditorRegistry;
+import it.bitrule.menuapi.object.buttons.impl.BackButton;
 import it.bitrule.menuapi.object.input.InputWrapper;
 import it.bitrule.menuapi.object.inventory.InventoryClosable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
@@ -20,11 +19,29 @@ public final class OptionsPrizeEditorMenu extends InventoryMenu implements Inven
     }
 
     public void adjustIntern() {
-        this.addButton(new ItemClaimedOptionButton(22));
+
+
+        InventoryMenu.surroundInventory(
+                this,
+                MainPrizesEditorMenu.glass()
+        );
+
+        this.addButton(new ItemRepresentativeLockedOptionButton(21));
+        this.addButton(new ItemRepresentativeUnlockedOptionButton(22));
+        this.addButton(new ItemRepresentativeClaimedOptionButton(23));
 
         this.addButton(new DisplayNameOptionButton(30));
         this.addButton(new PlayTimeOptionButton(31));
         this.addButton(new CommandsOptionButton(32));
+
+        this.addButton(new BackButton(
+                49,
+                new ItemBed(14),
+                player -> {
+                    EditorRegistry.getInstance().endEditingPrize(player.getLoginChainData().getXUID());
+                    EditorRegistry.getInstance().getMainPrizesEditorMenu().open(player, 1);
+                }
+        ));
     }
 
     @Override

@@ -1,0 +1,103 @@
+editor:
+  prompt_input: |-
+    &r&u< Editor Mode >&r
+    &7<subtitle>
+  representative-item:
+    name: "&r&e&l<name>&r"
+    lore: |-
+      &r&a&lActions:
+      &r&a- &r&f[Q/Drop] Key: &aDelete &5(No Undo)
+      &r&a- &r&fLeft Click: &aEdit
+
+  edit-preview-button:
+    name: "&r&e&lEdit Preview"
+    lore: |-
+      &d&l
+      &r&7Edit the preview of the prize menu
+      &r&7this preview is shown to the players
+      &d&c&e
+      &r&a&lActions:
+      &r&a- &r&fLeft Click: &aEdit
+
+  prize-locked-item:
+    name: "&r&u&lItem Representative &r&7(Locked)"
+    lore: |-
+      &r&d
+      &r&7Set the item representative for this prize
+      &r&7when the prize is locked.
+      &r&d&l
+      &r&c&lWarning:
+      &r&c- &r&7This item &4NOT &7given to the players!
+      &c&d&l
+      &r&a&lActions:
+      &r&a- &r&fDrag: &aReplace
+      &r&a- &r&fLeft Click: &aObtain a copy
+
+  prize-unlocked-item:
+    name: "&r&u&lItem Representative &r&7(Unlocked)"
+    lore: |-
+      &r&d
+      &r&7Set the item representative for this prize
+      &r&7when the prize is unlocked.
+      &r&d&l
+      &r&c&lWarning:
+      &r&c- &r&7This item &4NOT &7given to the players!
+      &c&d&l
+      &r&a&lActions:
+      &r&a- &r&fDrag: &aReplace
+      &r&a- &r&fLeft Click: &aObtain a copy
+
+  prize-claimed-item:
+    name: "&r&u&lItem Representative &r&7(Claimed)"
+    lore: |-
+      &r&d
+      &r&7Set the item representative for this prize
+      &r&7when the prize is already claimed.
+      &r&d&l
+      &r&c&lWarning:
+      &r&c- &r&7This item &4NOT &7given to the players!
+      &c&d&l
+      &r&a&lActions:
+      &r&a- &r&fDrag: &aReplace
+      &r&a- &r&fLeft Click: &aObtain a copy
+
+  display-name-option-item:
+    name: "&r&u&lDisplay Name"
+    lore: |-
+      &r&d
+      &r&7Sets the prize display name.
+      &r&7It's used in GUIs & messages.
+      &r&d&l
+      &r&g&lCurrent:
+      &r&6- &r&fDisplay Name: &r&7<current>
+      &r&c
+      &r&a&lActions:
+      &r&a- &r&fLeft Click: &aChange
+
+  play-time-option-item:
+    name: "&r&u&lPlay Time"
+    lore: |-
+      &r&d
+      &r&7Sets the time needed
+      &r&7to claim the prize.
+      &r&d&l
+      &r&g&lCurrent:
+      &r&6- &r&fTime: &r&7<current>
+      &r&c
+      &r&a&lActions:
+      &r&a- &r&fLeft Click: &aChange
+
+  commands-option-item:
+    name: "&r&u&lRun Commands"
+    lore: |-
+      &r&d
+      &r&7Sets the commands to execute
+      &r&7when a player claims the prize.
+      &r&d&l
+      &r&g&lCurrent:
+      &r<current>
+      &r&c
+      &r&a&lActions:
+      &r&a- &r&fShift + Left Click: &aToggle Line
+      &r&a- &r&f[Q/Drop] Key: &aDelete Line &4(No Undo)
+      &r&a- &r&fLeft Click: &aEdit

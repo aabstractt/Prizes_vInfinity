@@ -3,7 +3,6 @@ package it.bitrule.chorpi.playtime.prize.editor.button.options;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.item.*;
-import cn.nukkit.utils.DyeColor;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.chorpi.playtime.PrizesPlugin;
 import it.bitrule.chorpi.playtime.TranslationKeys;
@@ -19,10 +18,8 @@ import lombok.Data;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
-import java.util.Objects;
-
 @RequiredArgsConstructor @Data
-public final class ItemClaimedOptionButton implements Button, ButtonDraggable {
+public final class ItemRepresentativeLockedOptionButton implements Button, ButtonDraggable {
 
     private final int slot;
 
@@ -35,9 +32,9 @@ public final class ItemClaimedOptionButton implements Button, ButtonDraggable {
             return new ItemEmerald().setCustomName(TextFormat.RESET.toString() + TextFormat.RED + "You must select a prize first");
         }
 
-        return Objects.requireNonNullElseGet(prize.getClaimedRepresentativeItem(), () -> new ItemDye(DyeColor.RED))
-                .setCustomName(TranslationKeys.EDITOR_OPTION_CLAIMED_ITEM_NAME.build())
-                .setLore(TranslationKeys.EDITOR_OPTION_CLAIMED_ITEM_LORE.build());
+        return prize.getRepresentativeLockedItem().clone()
+                .setCustomName(TranslationKeys.EDITOR_OPTION_PRIZE_LOCKED_ITEM_NAME.build())
+                .setLore(TranslationKeys.EDITOR_OPTION_PRIZE_LOCKED_ITEM_LORE.build());
     }
 
     @Override
@@ -52,7 +49,7 @@ public final class ItemClaimedOptionButton implements Button, ButtonDraggable {
 
         EditorRegistry.getInstance()
                 .getUnsafeEditingPrize(source.getLoginChainData().getXUID())
-                .ifPresent(prize -> prize.setClaimedRepresentativeItem(sourceItem));
+                .ifPresent(prize -> prize.setRepresentativeLockedItem(sourceItem));
 
         Server.getInstance().getScheduler().scheduleDelayedTask(
                 PrizesPlugin.getInstance(),

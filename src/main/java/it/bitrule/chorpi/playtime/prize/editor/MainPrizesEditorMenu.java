@@ -1,25 +1,28 @@
 package it.bitrule.chorpi.playtime.prize.editor;
 
 import cn.nukkit.Player;
+import cn.nukkit.block.BlockID;
 import cn.nukkit.inventory.Inventory;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.inventory.PlayerInventory;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemDye;
+import cn.nukkit.item.enchantment.Enchantment;
 import cn.nukkit.utils.DyeColor;
 import cn.nukkit.utils.TextFormat;
 import com.nukkitx.fakeinventories.inventory.FakeInventory;
-import it.bitrule.chorpi.playtime.TranslationKeys;
 import it.bitrule.chorpi.playtime.prize.Prize;
+import it.bitrule.chorpi.playtime.prize.editor.button.EditPreviewButton;
 import it.bitrule.chorpi.playtime.prize.editor.button.EditorPrizesButton;
+import it.bitrule.chorpi.playtime.registry.EditorRegistry;
 import it.bitrule.chorpi.playtime.registry.PrizesRegistry;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
-import it.bitrule.menuapi.object.input.InputWrapper;
 import it.bitrule.menuapi.object.inventory.InventoryClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import lombok.NonNull;
 
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 
@@ -39,9 +42,18 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
         AtomicInteger slotCounter = new AtomicInteger(0);
 
         this.refresh(() -> {
+            InventoryMenu.surroundInventory(
+                    this,
+                    glass()
+            );
+
             for (Prize prize : PrizesRegistry.getInstance().getAll()) {
+                while (this.getButtonBySlot(slotCounter.get()) != null) slotCounter.incrementAndGet();
+
                 this.addButton(new EditorPrizesButton(slotCounter.getAndIncrement(), prize));
             }
+
+            this.addButton(new EditPreviewButton(49));
         });
     }
 
@@ -69,42 +81,17 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
             return;
         }
 
-        InputWrapper.listenInput(
-                ev.getPlayer(),
-                TranslationKeys.EDITOR_PROMPT_INPUT.build("Insert the prize name"),
-                inputHandler -> {
-                    String textRaw = inputHandler.getTextRaw().trim();
-                    if (textRaw.isEmpty()) {
-                        source.sendMessage(TextFormat.RED + "The prize name cannot be empty");
+        PrizesRegistry.getInstance().registerNewPrize(new Prize(
+                UUID.randomUUID(),
+                new ItemDye(DyeColor.GRAY),
+                ev.getSourceItem(),
+                new ItemDye(DyeColor.RED)
+        ));
 
-                        return false;
-                    }
+        this.adjustIntern();
+        EditorRegistry.getInstance().getPreviewPrizeEditorMenu().adjustIntern();
 
-                    if (textRaw.equals("cancel")) {
-                        source.sendMessage(TextFormat.RED + "Operation canceled");
-
-                        return true;
-                    }
-
-                    if (PrizesRegistry.getInstance().getUnsafePrize(textRaw).isPresent()) {
-                        source.sendMessage(TextFormat.RED + "The prize already exists");
-
-                        return false;
-                    }
-
-                    PrizesRegistry.getInstance().registerNewPrize(new Prize(
-                            textRaw,
-                            ev.getSourceItem(),
-                            new ItemDye(DyeColor.RED)
-                    ));
-
-                    this.adjustIntern();
-
-                    source.sendMessage(TextFormat.GREEN + "Prize added successfully");
-
-                    return true;
-                }
-        );
+        source.sendMessage(TextFormat.GREEN + "Prize added successfully");
     }
 
     public static void updateSlot(@NonNull InventoryMenu inventoryMenu, @NonNull Function<Player, Item> item, int slot) {
@@ -121,5 +108,13 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
                     );
                 }
         );
+    }
+
+    public static @NonNull Item glass() {
+        Item item = Item.get(BlockID.STAINED_GLASS_PANE, DyeColor.GREEN.getWoolData())
+                .setCustomName(TextFormat.RED.toString());
+        item.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_FIRE_ASPECT));
+
+        return item;
     }
 }

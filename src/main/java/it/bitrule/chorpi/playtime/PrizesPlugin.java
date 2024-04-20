@@ -32,6 +32,8 @@ public final class PrizesPlugin extends PluginBase {
     public void onEnable() {
         instance = this;
 
+        this.saveResource("messages.yml", true);
+
         TranslationKeys.adjustIntern();
 
         Miwiklark.addRepository(

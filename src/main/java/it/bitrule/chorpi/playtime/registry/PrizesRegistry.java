@@ -1,6 +1,5 @@
 package it.bitrule.chorpi.playtime.registry;
 
-import cn.nukkit.item.Item;
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
 import cn.nukkit.utils.TextFormat;
@@ -22,39 +21,35 @@ public final class PrizesRegistry {
      * Key: the prize name
      * Value: the prize
      */
-    private final @NonNull Map<String, Prize> prizes = new HashMap<>();
+    private final @NonNull Map<UUID, Prize> prizes = new HashMap<>();
 
     public void loadAll(PrizesPlugin plugin) {
         Config config = new Config(new File(plugin.getDataFolder(), "prizes.yml"), Config.YAML);
 
         for (String key : config.getKeys(false)) {
-            ConfigSection section = config.getSection(key);
-            if (section == null) continue;
+            ConfigSection mainSection = config.getSection(key);
+            if (mainSection == null) continue;
+
+            ConfigSection representativeItemSection = mainSection.getSection("representative-item");
+            if (representativeItemSection == null) continue;
 
             Prize prize = new Prize(
-                    key,
-                    Item.get(
-                            section.getInt("representative-item.id"),
-                            section.getInt("representative-item.meta"),
-                            1
-                    ),
-                    Item.get(
-                            section.getInt("claimed-representative-item.id"),
-                            section.getInt("claimed-representative-item.meta"),
-                            1
-                    )
+                    UUID.fromString(key),
+                    Prize.readItem(representativeItemSection.getSection("locked")),
+                    Prize.readItem(representativeItemSection.getSection("unlocked")),
+                    Prize.readItem(representativeItemSection.getSection("claimed"))
             );
-            prize.getCommands().addAll(section.getStringList("commands"));
+            prize.getCommands().addAll(mainSection.getStringList("commands"));
 
-            prize.setSlot(section.getInt("slot", -1));
-            prize.setSecondsNeeded(section.getLong("seconds-needed", -1L));
+            prize.setSlot(mainSection.getInt("slot", -1));
+            prize.setSecondsNeeded(mainSection.getLong("seconds-needed", -1L));
 
-            String displayName = section.getString("display-name");
+            String displayName = mainSection.getString("display-name");
             if (displayName != null && !displayName.isEmpty()) {
                 prize.setDisplayName(TextFormat.colorize(displayName));
             }
 
-            this.prizes.put(key.toLowerCase(), prize);
+            this.prizes.put(prize.getIdentifier(), prize);
         }
     }
 
@@ -65,19 +60,15 @@ public final class PrizesRegistry {
         Config config = new Config(new File(PrizesPlugin.getInstance().getDataFolder(), "prizes.yml"), Config.YAML);
 
         for (Prize prize : this.prizes.values()) {
-            config.set(prize.getName(), ImmutableMap.<String, Object>builder()
+            config.set(prize.getIdentifier().toString(), ImmutableMap.<String, Object>builder()
                     .put("commands", prize.getCommands())
                     .put("slot", prize.getSlot())
                     .put("seconds-needed", prize.getSecondsNeeded())
-                    .put("display-name", Objects.requireNonNull(prize.getDisplayName(), ""))
+                    .put("display-name", Objects.requireNonNullElse(prize.getDisplayName(), ""))
                     .put("representative-item", ImmutableMap.<String, Object>builder()
-                            .put("id", prize.getRepresentativeItem().getId())
-                            .put("meta", prize.getRepresentativeItem().getDamage())
-                            .build()
-                    )
-                    .put("claimed-representative-item", ImmutableMap.<String, Object>builder()
-                            .put("id", prize.getClaimedRepresentativeItem().getId())
-                            .put("meta", prize.getClaimedRepresentativeItem().getDamage())
+                            .put("locked", Prize.writeItem(prize.getRepresentativeLockedItem()))
+                            .put("unlocked", Prize.writeItem(prize.getRepresentativeUnlockedItem()))
+                            .put("claimed", Prize.writeItem(prize.getRepresentativeClaimedItem()))
                             .build()
                     )
                     .build()
@@ -92,7 +83,7 @@ public final class PrizesRegistry {
      * @param prize the prize to register
      */
     public void registerNewPrize(@NonNull Prize prize) {
-        this.prizes.put(prize.getName().toLowerCase(), prize);
+        this.prizes.put(prize.getIdentifier(), prize);
     }
 
     /**
@@ -113,13 +104,13 @@ public final class PrizesRegistry {
     }
 
     /**
-     * Get a prize by name
+     * Get a prize by identifier
      *
-     * @param name the name of the prize
+     * @param identifier the identifier of the prize
      * @return the prize
      */
-    public @NonNull Optional<Prize> getUnsafePrize(@NonNull String name) {
-        return Optional.ofNullable(this.prizes.get(name));
+    public @NonNull Optional<Prize> getUnsafePrize(@NonNull UUID identifier) {
+        return Optional.ofNullable(this.prizes.get(identifier));
     }
 
     /**

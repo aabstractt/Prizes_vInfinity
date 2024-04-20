@@ -1,9 +1,7 @@
 package it.bitrule.chorpi.playtime.argument;
 
 import cn.nukkit.utils.TextFormat;
-import it.bitrule.chorpi.playtime.prize.Prize;
 import it.bitrule.chorpi.playtime.registry.EditorRegistry;
-import it.bitrule.chorpi.playtime.registry.PrizesRegistry;
 import it.bitrule.plorex.commands.abstraction.argument.Argument;
 import it.bitrule.plorex.commands.abstraction.argument.spec.ArgumentSpec;
 import it.bitrule.plorex.commands.abstraction.argument.spec.PermissionSpec;
@@ -19,13 +17,7 @@ public final class EditorArgument extends Argument {
                 new String[0],
                 ArgumentSpec.of(
                         "editor",
-                        Predicates.alwaysTrue(),
-                        ArgumentSpec.string(
-                                "prizes",
-                                PrizesRegistry.getInstance().getAll().stream()
-                                        .map(Prize::getName)
-                                        .toArray(String[]::new)
-                        )
+                        Predicates.alwaysTrue()
                 ),
                 new PermissionSpec("prizes.editor", "You don't have the permission to edit prizes")
         );
