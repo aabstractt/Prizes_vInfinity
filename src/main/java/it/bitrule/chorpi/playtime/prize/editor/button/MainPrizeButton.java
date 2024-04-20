@@ -101,7 +101,10 @@ public final class MainPrizeButton implements Button, ButtonClickable {
         profile.getRewardsClaimed().put(this.prize.getIdentifier(), DateUtils.now());
 
         for (String command : this.prize.getCommands()) {
-            source.getServer().dispatchCommand(source, command.replaceAll("<player>", source.getName()));
+            source.getServer().dispatchCommand(
+                    Server.getInstance().getConsoleSender(),
+                    command.replaceAll("<player>", source.getName())
+            );
         }
 
         source.sendMessage(TextFormat.GREEN + "Successfully claimed the prize " + Objects.requireNonNullElse(this.prize.getDisplayName(), this.prize.getIdentifier().toString()) + ".");
