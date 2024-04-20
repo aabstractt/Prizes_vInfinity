@@ -21,12 +21,14 @@ repositories {
 
 dependencies {
     compileOnly(libs.mot.get())
+    compileOnly(libs.chorpi.get())
     compileOnly(libs.lombok.get())
     compileOnly(libs.menuapi.get())
     compileOnly(libs.miwiklark.get())
     compileOnly(libs.annotations.get())
     compileOnly(libs.stray.common.get())
     compileOnly(libs.fakeinventories.get())
+    compileOnly(libs.nukkitCommandApi.get())
 
     testCompileOnly(libs.lombok.get())
     annotationProcessor(libs.lombok.get())
@@ -72,4 +74,6 @@ nukkit {
     authors = ["bitrule"]
     description = "${findProperty("plugin-description")}"
     name = "${findProperty("plugin-name")}"
+
+    softDepend = ["Stray", "MenuAPI"]
 }

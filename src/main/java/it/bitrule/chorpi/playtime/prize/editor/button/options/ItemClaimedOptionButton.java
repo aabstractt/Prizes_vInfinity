@@ -35,7 +35,7 @@ public final class ItemClaimedOptionButton implements Button, ButtonDraggable {
             return new ItemEmerald().setCustomName(TextFormat.RESET.toString() + TextFormat.RED + "You must select a prize first");
         }
 
-        return Objects.requireNonNullElseGet(prize.getClaimedRepresentativeItem(), () -> new ItemDye(DyeColor.RED.getWoolData()))
+        return Objects.requireNonNullElseGet(prize.getClaimedRepresentativeItem(), () -> new ItemDye(DyeColor.RED))
                 .setCustomName(TranslationKeys.EDITOR_OPTION_CLAIMED_ITEM_NAME.build())
                 .setLore(TranslationKeys.EDITOR_OPTION_CLAIMED_ITEM_LORE.build());
     }

@@ -5,6 +5,8 @@ import cn.nukkit.inventory.Inventory;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.inventory.PlayerInventory;
 import cn.nukkit.item.Item;
+import cn.nukkit.item.ItemDye;
+import cn.nukkit.utils.DyeColor;
 import cn.nukkit.utils.TextFormat;
 import com.nukkitx.fakeinventories.inventory.FakeInventory;
 import it.bitrule.chorpi.playtime.TranslationKeys;
@@ -90,7 +92,11 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
                         return false;
                     }
 
-                    PrizesRegistry.getInstance().registerNewPrize(new Prize(textRaw, ev.getSourceItem()));
+                    PrizesRegistry.getInstance().registerNewPrize(new Prize(
+                            textRaw,
+                            ev.getSourceItem(),
+                            new ItemDye(DyeColor.RED)
+                    ));
 
                     this.adjustIntern();
 

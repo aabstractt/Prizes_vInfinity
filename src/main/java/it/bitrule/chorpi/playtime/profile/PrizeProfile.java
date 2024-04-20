@@ -1,29 +1,29 @@
 package it.bitrule.chorpi.playtime.profile;
 
+import com.google.gson.annotations.SerializedName;
 import it.bitrule.miwiklark.common.repository.model.IModel;
 import lombok.Data;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
-import java.time.Duration;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
 @RequiredArgsConstructor @Data
 public final class PrizeProfile implements IModel {
 
+    /**
+     * The identifier of the profile
+     */
     private final @NonNull String identifier;
-    private final @NonNull List<String> prizesClaimed = new ArrayList<>();
-
-    private long secondsPlayed = 0L;
+    /**
+     * The prizes claimed
+     */
+    @SerializedName("rewards-claimed")
+    private final @NonNull List<String> rewardsClaimed = new ArrayList<>();
 
     /**
-     * Apply the seconds played to the profile
-     *
-     * @param timestampJoined the timestamp joined
+     * The seconds played
      */
-    public void applySecondsPlayed(@NonNull Instant timestampJoined) {
-        this.secondsPlayed += Duration.between(timestampJoined, Instant.now()).getSeconds();
-    }
+    private long secondsPlayed = 0L;
 }

@@ -16,7 +16,7 @@ import lombok.NonNull;
 public final class OptionsPrizeEditorMenu extends InventoryMenu implements InventoryClosable {
 
     public OptionsPrizeEditorMenu() {
-        super(InventoryType.CHEST, "Prizes Editor");
+        super(InventoryType.DOUBLE_CHEST, "Prizes Editor");
     }
 
     public void adjustIntern() {
