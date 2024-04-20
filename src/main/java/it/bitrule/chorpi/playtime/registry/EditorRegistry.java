@@ -1,9 +1,12 @@
 package it.bitrule.chorpi.playtime.registry;
 
+import cn.nukkit.Server;
+import it.bitrule.chorpi.playtime.PrizesPlugin;
 import it.bitrule.chorpi.playtime.prize.Prize;
 import it.bitrule.chorpi.playtime.prize.editor.MainPrizesEditorMenu;
 import it.bitrule.chorpi.playtime.prize.editor.OptionsPrizeEditorMenu;
 import it.bitrule.chorpi.playtime.prize.editor.PreviewPrizeEditorMenu;
+import it.bitrule.chorpi.playtime.prize.editor.PreviewPrizeMenu;
 import lombok.Getter;
 import lombok.NonNull;
 
@@ -35,13 +38,26 @@ public final class EditorRegistry {
      */
     @Getter private final @NonNull PreviewPrizeEditorMenu previewPrizeEditorMenu = new PreviewPrizeEditorMenu();
 
+    @Getter private final @NonNull PreviewPrizeMenu previewPrizeMenu = new PreviewPrizeMenu();
+
     /**
      * Adjust the internal state of the editor registry
      */
-    public void adjustIntern() {
+    public void adjustIntern(boolean firstTime) {
         this.mainPrizesEditorMenu.adjustIntern();
         this.optionsPrizeEditorMenu.adjustIntern();
         this.previewPrizeEditorMenu.adjustIntern();
+        this.previewPrizeMenu.adjustIntern();
+
+        if (!firstTime) return;
+
+        Server.getInstance()
+                .getScheduler()
+                .scheduleRepeatingTask(
+                        PrizesPlugin.getInstance(),
+                        this.previewPrizeMenu::tick,
+                        20
+                );
     }
 
     /**

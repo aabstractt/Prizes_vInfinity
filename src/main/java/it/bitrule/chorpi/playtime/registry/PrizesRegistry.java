@@ -90,16 +90,16 @@ public final class PrizesRegistry {
      * Unregister a prize from the registry
      * and save the changes
      *
-     * @param name the name of the prize
+     * @param identifier the identifier of the prize
      */
-    public void unregisterPrize(@NonNull String name) {
-        if (this.prizes.remove(name) == null) {
+    public void unregisterPrize(@NonNull UUID identifier) {
+        if (this.prizes.remove(identifier) == null) {
             throw new IllegalArgumentException("Prize not found");
         }
 
         Config config = new Config(new File(PrizesPlugin.getInstance().getDataFolder(), "prizes.yml"), Config.YAML);
 
-        config.remove(name);
+        config.remove(identifier.toString());
         config.save();
     }
 

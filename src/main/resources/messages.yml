@@ -1,3 +1,24 @@
+prize:
+  locked-item:
+    name: "&r&c<name>"
+    lore: |-
+      &d
+      &r&eRequired <time-needed> of playtime!
+      &r&7You can claim this prize in &r&6<time>
+
+  unlocked-item:
+    name: "&r&a<name>"
+    lore: |-
+      &d
+      &r&7Click to claim!
+  claimed-item:
+    name: "&r&6<name>"
+    lore: |-
+      &d
+      &r&cYou already claimed this!
+      &e
+      &r&eClaimed since: &r&6<since>
+
 editor:
   prompt_input: |-
     &r&u< Editor Mode >&r

@@ -10,8 +10,6 @@ import it.bitrule.miwiklark.common.Miwiklark;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 
-import java.time.Instant;
-import java.util.concurrent.TimeUnit;
 
 public final class PlayerQuitListener implements Listener {
 
@@ -30,9 +28,7 @@ public final class PlayerQuitListener implements Listener {
 
         ProfileRegistry.getInstance()
                 .getUnsafeTimestampJoined(profile.getIdentifier())
-                .ifPresent(timestampJoined -> profile.setSecondsPlayed(
-                        profile.getSecondsPlayed() + timestampJoined.until(Instant.now(), TimeUnit.SECONDS.toChronoUnit())
-                ));
+                .ifPresent(profile::updateSecondsPlayed);
 
         ProfileRegistry.getInstance().unloadProfile(profile.getIdentifier());
 

@@ -92,5 +92,9 @@ public final class PreviewPrizeEditorMenu extends InventoryMenu implements Inven
                         () -> source.getCursorInventory().clearAll(),
                         3
                 );
+
+        EditorRegistry.getInstance()
+                .getPreviewPrizeMenu()
+                .adjustIntern();
     }
 }

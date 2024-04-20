@@ -3,10 +3,12 @@ package it.bitrule.chorpi.playtime.prize.editor;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.chorpi.playtime.prize.Prize;
+import it.bitrule.chorpi.playtime.prize.editor.button.EmptyPlayTimeButton;
 import it.bitrule.chorpi.playtime.prize.editor.button.MainPrizeButton;
 import it.bitrule.chorpi.playtime.registry.PrizesRegistry;
 import it.bitrule.chorpi.utils.ServerUtils;
 import it.bitrule.menuapi.object.buttons.Button;
+import it.bitrule.menuapi.object.buttons.impl.EmptyButton;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 
 import java.util.function.BiFunction;
@@ -19,6 +21,18 @@ public final class PreviewPrizeMenu extends InventoryMenu {
 
     public void adjustIntern() {
         this.refresh(() -> PreviewPrizeMenu.adjustIntern(this, (prize, slot) -> new MainPrizeButton(slot, prize)));
+    }
+
+    public void tick() {
+        for (Button button : this.getButtons()) {
+            if (button instanceof EmptyButton) continue;
+
+            MainPrizesEditorMenu.updateSlot(
+                    this,
+                    button::toNukkitItem,
+                    button.getSlot()
+            );
+        }
     }
 
     /**
@@ -83,6 +97,8 @@ public final class PreviewPrizeMenu extends InventoryMenu {
                 MainPrizesEditorMenu.glass(),
                 ServerUtils.getSlotAtRow(5, 8)
         ));
+
+        inventoryMenu.addButton(new EmptyPlayTimeButton());
 
         int slot = 10;
         for (Prize prize : PrizesRegistry.getInstance().getAll()) {

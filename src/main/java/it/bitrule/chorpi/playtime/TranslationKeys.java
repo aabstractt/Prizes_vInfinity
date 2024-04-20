@@ -32,7 +32,16 @@ public enum TranslationKeys {
     EDITOR_OPTION_COMMANDS_ITEM_NAME("editor.commands-option-item.name"),
     EDITOR_OPTION_COMMANDS_ITEM_LORE("editor.commands-option-item.lore", "current"),
 
-    EDITOR_PROMPT_INPUT("editor.prompt_input", "subtitle");
+    EDITOR_PROMPT_INPUT("editor.prompt_input", "subtitle"),
+
+    PRIZE_LOCKED_ITEM_NAME("prize.locked-item.name", "name"),
+    PRIZE_LOCKED_ITEM_LORE("prize.locked-item.lore", "time-needed", "time"),
+
+    PRIZE_UNLOCKED_ITEM_NAME("prize.unlocked-item.name", "name"),
+    PRIZE_UNLOCKED_ITEM_LORE("prize.unlocked-item.lore"),
+
+    PRIZE_CLAIMED_ITEM_NAME("prize.claimed-item.name", "name"),
+    PRIZE_CLAIMED_ITEM_LORE("prize.claimed-item.lore", "since");
 
     private static @Nullable Config messagesConfig;
 

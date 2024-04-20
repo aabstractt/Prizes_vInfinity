@@ -43,7 +43,7 @@ public final class PrizesPlugin extends PluginBase {
         );
 
         PrizesRegistry.getInstance().loadAll(this);
-        EditorRegistry.getInstance().adjustIntern();
+        EditorRegistry.getInstance().adjustIntern(true);
 
         this.getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
         this.getServer().getPluginManager().registerEvents(new PlayerQuitListener(), this);
@@ -61,9 +61,10 @@ public final class PrizesPlugin extends PluginBase {
         mainCommand.registerArgument(new EditorArgument());
         mainCommand.injectSuggestions();
 
-        mainCommand.setDefaultHandler((actor, argument) -> {
-            // TODO: Implement the default handler
-        });
+        mainCommand.setDefaultHandler((actor, argument) -> actor.toPlayer().ifPresent(player -> EditorRegistry.getInstance()
+                .getPreviewPrizeMenu()
+                .open(player, 1)
+        ));
 
         this.getServer().getCommandMap().register("prizes", mainCommand);
     }
