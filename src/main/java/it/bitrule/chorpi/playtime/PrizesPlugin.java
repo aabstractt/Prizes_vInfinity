@@ -23,6 +23,8 @@ public final class PrizesPlugin extends PluginBase {
     public void onEnable() {
         instance = this;
 
+        TranslationKeys.adjustIntern();
+
         PrizesRegistry.getInstance().loadAll(this);
 
         this.getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);

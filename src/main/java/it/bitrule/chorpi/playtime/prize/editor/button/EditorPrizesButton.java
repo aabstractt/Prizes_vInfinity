@@ -2,6 +2,7 @@ package it.bitrule.chorpi.playtime.prize.editor.button;
 
 import cn.nukkit.Player;
 import cn.nukkit.item.Item;
+import it.bitrule.chorpi.playtime.TranslationKeys;
 import it.bitrule.chorpi.playtime.prize.Prize;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;

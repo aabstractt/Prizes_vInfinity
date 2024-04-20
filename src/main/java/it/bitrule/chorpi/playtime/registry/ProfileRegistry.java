@@ -4,6 +4,7 @@ import it.bitrule.chorpi.playtime.profile.PrizeProfile;
 import lombok.Getter;
 import lombok.NonNull;
 
+import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
@@ -13,7 +14,7 @@ public final class ProfileRegistry {
     @Getter private final static @NonNull ProfileRegistry instance = new ProfileRegistry();
 
     private final @NonNull Map<String, PrizeProfile> profiles = new ConcurrentHashMap<>();
-    private final @NonNull Map<String, Long> timestampsJoined = new ConcurrentHashMap<>();
+    private final @NonNull Map<String, Instant> timestampsJoined = new ConcurrentHashMap<>();
 
     /**
      * Register a new profile
@@ -23,7 +24,7 @@ public final class ProfileRegistry {
     public void registerNewProfile(@NonNull PrizeProfile profile) {
         this.profiles.put(profile.getIdentifier(), profile);
 
-        this.timestampsJoined.put(profile.getIdentifier(), System.currentTimeMillis());
+        this.timestampsJoined.put(profile.getIdentifier(), Instant.now());
     }
 
     /**
@@ -52,7 +53,7 @@ public final class ProfileRegistry {
      * @param identifier the identifier of the player
      * @return the timestamp joined
      */
-    public @NonNull Optional<Long> getUnsafeTimestampJoined(@NonNull String identifier) {
+    public @NonNull Optional<Instant> getUnsafeTimestampJoined(@NonNull String identifier) {
         return Optional.ofNullable(this.timestampsJoined.get(identifier));
     }
 }

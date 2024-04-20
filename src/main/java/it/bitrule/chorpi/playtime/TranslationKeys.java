@@ -1,8 +1,7 @@
-package it.bitrule.chorpi.playtime.prize.editor.button;
+package it.bitrule.chorpi.playtime;
 
 import cn.nukkit.utils.Config;
 import cn.nukkit.utils.TextFormat;
-import it.bitrule.chorpi.playtime.PrizesPlugin;
 import it.bitrule.stray.common.utils.JavaUtils;
 import lombok.NonNull;
 import org.jetbrains.annotations.Nullable;
@@ -13,15 +12,23 @@ import java.util.List;
 public enum TranslationKeys {
 
     EDITOR_PRIZE_ITEM_NAME("editor.representative-item.name", "name"),
-    EDITOR_PRIZE_ITEM_LORE("editor.representative-item.lore", "lore");
+    EDITOR_PRIZE_ITEM_LORE("editor.representative-item.lore", "lore"),
+
+    EDITOR_PROMPT_INPUT("editor.prompt_input", "subtitle");
 
     private static @Nullable Config messagesConfig;
 
     static {
-        reloadMessages();
+        adjustIntern();
     }
 
+    /**
+     * The message key
+     */
     private final @NonNull String messageKey;
+    /**
+     * The arguments to replace
+     */
     private final @NonNull String[] arguments;
 
     TranslationKeys(@NonNull String messageKey, @NonNull String... arguments) {
@@ -29,7 +36,17 @@ public enum TranslationKeys {
         this.arguments = arguments;
     }
 
+    /**
+     * Build the message with the arguments
+     *
+     * @param args the arguments
+     * @return the built message
+     */
     public @NonNull String build(@NonNull Object... args) {
+        if (args.length != this.arguments.length) {
+            throw new IllegalArgumentException("Invalid number of arguments");
+        }
+
         String message = wrapMessage(this.messageKey);
         for (int i = 0; i < this.arguments.length; i++) {
             try {
@@ -60,7 +77,11 @@ public enum TranslationKeys {
         return TextFormat.colorize(message);
     }
 
-    public static void reloadMessages() {
+    /**
+     * Adjust the internal configuration
+     * for the messages
+     */
+    public static void adjustIntern() {
         messagesConfig = new Config(new File(PrizesPlugin.getInstance().getDataFolder(), "messages.yml"));
     }
 

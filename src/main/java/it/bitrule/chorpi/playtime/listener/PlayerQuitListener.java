@@ -10,6 +10,9 @@ import it.bitrule.miwiklark.common.Miwiklark;
 import it.bitrule.stray.common.utils.concurrency.Promise;
 import lombok.NonNull;
 
+import java.time.Instant;
+import java.util.concurrent.TimeUnit;
+
 public final class PlayerQuitListener implements Listener {
 
     /**
@@ -18,16 +21,18 @@ public final class PlayerQuitListener implements Listener {
      */
     @EventHandler
     public void onPlayerQuitEvent(@NonNull PlayerQuitEvent ev) {
-        Player player = ev.getPlayer();
+        Player source = ev.getPlayer();
 
         PrizeProfile profile = ProfileRegistry.getInstance()
-                .getUnsafeProfile(player.getLoginChainData().getXUID())
+                .getUnsafeProfile(source.getLoginChainData().getXUID())
                 .orElse(null);
         if (profile == null) return;
 
         ProfileRegistry.getInstance()
                 .getUnsafeTimestampJoined(profile.getIdentifier())
-                .ifPresent(timestampJoined -> profile.setSecondsPlayed(profile.getSecondsPlayed() + ((System.currentTimeMillis() - timestampJoined) / 1000L)));
+                .ifPresent(timestampJoined -> profile.setSecondsPlayed(
+                        profile.getSecondsPlayed() + timestampJoined.until(Instant.now(), TimeUnit.SECONDS.toChronoUnit())
+                ));
 
         ProfileRegistry.getInstance().unloadProfile(profile.getIdentifier());
 

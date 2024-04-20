@@ -25,6 +25,11 @@ public final class Prize {
      */
     private @NonNull Item representativeItem;
     /**
+     * The slot where the prize is located
+     * into the prize menu
+     */
+    private int slot = -1;
+    /**
      * Seconds needed to claim the prize
      */
     private long secondsNeeded = -1L;

@@ -1,11 +1,15 @@
 package it.bitrule.chorpi.playtime.registry;
 
+import cn.nukkit.item.Item;
+import cn.nukkit.utils.Config;
+import cn.nukkit.utils.ConfigSection;
 import it.bitrule.chorpi.playtime.PrizesPlugin;
 import it.bitrule.chorpi.playtime.prize.Prize;
 import it.bitrule.chorpi.playtime.prize.editor.MainPrizesEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
 
+import java.io.File;
 import java.util.*;
 
 public final class PrizesRegistry {
@@ -17,7 +21,29 @@ public final class PrizesRegistry {
     private final @NonNull MainPrizesEditorMenu mainPrizesEditorMenu = new MainPrizesEditorMenu();
 
     public void loadAll(PrizesPlugin plugin) {
+        Config config = new Config(new File(plugin.getDataFolder(), "prizes.yml"), Config.YAML);
+
+        for (String key : config.getKeys(false)) {
+            ConfigSection section = config.getSection(key);
+            if (section == null) continue;
+
+            Prize prize = new Prize(
+                    key,
+                    Item.get(section.getInt("item.id"), section.getInt("item.meta"), 1)
+            );
+            prize.getCommands().addAll(section.getStringList("commands"));
+
+            prize.setSlot(section.getInt("slot", -1));
+            prize.setSecondsNeeded(section.getLong("seconds-needed", -1L));
+
+            this.prizes.put(key.toLowerCase(), prize);
+        }
+
         this.mainPrizesEditorMenu.update();
+    }
+
+    public void saveAll() {
+
     }
 
     /**
