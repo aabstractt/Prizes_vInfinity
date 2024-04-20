@@ -1,10 +1,18 @@
 package it.bitrule.chorpi.playtime;
 
 import cn.nukkit.plugin.PluginBase;
+import it.bitrule.chorpi.Chorpi;
+import it.bitrule.chorpi.playtime.argument.EditorArgument;
 import it.bitrule.chorpi.playtime.listener.PlayerJoinListener;
 import it.bitrule.chorpi.playtime.listener.PlayerQuitListener;
+import it.bitrule.chorpi.playtime.listener.ServerResetListener;
+import it.bitrule.chorpi.playtime.profile.PrizeProfile;
 import it.bitrule.chorpi.playtime.registry.EditorRegistry;
 import it.bitrule.chorpi.playtime.registry.PrizesRegistry;
+import it.bitrule.miwiklark.common.Miwiklark;
+import it.bitrule.plorex.commands.abstraction.MainCommand;
+import it.bitrule.plorex.commands.abstraction.argument.spec.ArgumentSpec;
+import it.bitrule.plorex.commands.util.Predicates;
 import lombok.NonNull;
 
 import javax.annotation.Nullable;
@@ -26,10 +34,40 @@ public final class PrizesPlugin extends PluginBase {
 
         TranslationKeys.adjustIntern();
 
+        Miwiklark.addRepository(
+                PrizeProfile.class,
+                Chorpi.getInstance().getConfig().getString("mongo-dbname"),
+                "prizes"
+        );
+
         PrizesRegistry.getInstance().loadAll(this);
         EditorRegistry.getInstance().adjustIntern();
 
         this.getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
         this.getServer().getPluginManager().registerEvents(new PlayerQuitListener(), this);
+        this.getServer().getPluginManager().registerEvents(new ServerResetListener(), this);
+
+        MainCommand mainCommand = new MainCommand(
+                "prizes",
+                "Prizes command",
+                new String[0],
+                ArgumentSpec.of(
+                        "prizes",
+                        Predicates.alwaysTrue()
+                )
+        );
+        mainCommand.registerArgument(new EditorArgument());
+        mainCommand.injectSuggestions();
+
+        mainCommand.setDefaultHandler((actor, argument) -> {
+            // TODO: Implement the default handler
+        });
+
+        this.getServer().getCommandMap().register("prizes", mainCommand);
+    }
+
+    @Override
+    public void onDisable() {
+        PrizesRegistry.getInstance().saveAll();
     }
 }

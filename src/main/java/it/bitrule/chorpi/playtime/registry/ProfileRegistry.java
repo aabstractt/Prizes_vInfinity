@@ -17,6 +17,14 @@ public final class ProfileRegistry {
     private final @NonNull Map<String, Instant> timestampsJoined = new ConcurrentHashMap<>();
 
     /**
+     * Clear the cache of all profiles
+     */
+    public void unloadAll() {
+        this.profiles.clear();
+        this.timestampsJoined.clear();
+    }
+
+    /**
      * Register a new profile
      *
      * @param profile the profile to register
