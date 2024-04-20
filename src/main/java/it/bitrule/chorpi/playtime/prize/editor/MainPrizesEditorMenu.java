@@ -4,18 +4,22 @@ import cn.nukkit.Player;
 import cn.nukkit.inventory.Inventory;
 import cn.nukkit.inventory.InventoryType;
 import cn.nukkit.inventory.PlayerInventory;
+import cn.nukkit.item.Item;
 import cn.nukkit.utils.TextFormat;
 import com.nukkitx.fakeinventories.inventory.FakeInventory;
+import it.bitrule.chorpi.playtime.TranslationKeys;
 import it.bitrule.chorpi.playtime.prize.Prize;
 import it.bitrule.chorpi.playtime.prize.editor.button.EditorPrizesButton;
 import it.bitrule.chorpi.playtime.registry.PrizesRegistry;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
+import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.input.InputWrapper;
 import it.bitrule.menuapi.object.inventory.InventoryClickable;
 import it.bitrule.menuapi.object.inventory.InventoryMenu;
 import lombok.NonNull;
 
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
 
 public final class MainPrizesEditorMenu extends InventoryMenu implements InventoryClickable {
 
@@ -29,7 +33,7 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
      * Or when the prizes registry is modified
      * Like when a prize is added or removed
      */
-    public void update() {
+    public void adjustIntern() {
         AtomicInteger slotCounter = new AtomicInteger(0);
 
         this.refresh(() -> {
@@ -57,11 +61,15 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
         Inventory sourceInventory = ev.getSourceInventory();
         Inventory targetInventory = ev.getTargetInventory();
 
-        if (!(sourceInventory instanceof PlayerInventory) || !(targetInventory instanceof FakeInventory)) return;
+        if (!(sourceInventory instanceof PlayerInventory) || !(targetInventory instanceof FakeInventory)) {
+            ev.setCancelled();
+
+            return;
+        }
 
         InputWrapper.listenInput(
                 ev.getPlayer(),
-                "Insert the prize name",
+                TranslationKeys.EDITOR_PROMPT_INPUT.build("Insert the prize name"),
                 inputHandler -> {
                     String textRaw = inputHandler.getTextRaw().trim();
                     if (textRaw.isEmpty()) {
@@ -84,11 +92,27 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
 
                     PrizesRegistry.getInstance().registerNewPrize(new Prize(textRaw, ev.getSourceItem()));
 
-                    this.update();
+                    this.adjustIntern();
 
                     source.sendMessage(TextFormat.GREEN + "Prize added successfully");
 
                     return true;
+                }
+        );
+    }
+
+    public static void updateSlot(@NonNull InventoryMenu inventoryMenu, @NonNull Function<Player, Item> item, int slot) {
+        iterateViewers(
+                inventoryMenu,
+                inventorySession -> {
+                    Player player = inventorySession.toPlayer();
+                    if (player == null) return;
+
+                    Button.setLiteralItem(
+                            inventorySession.getInventory(),
+                            slot,
+                            item.apply(player)
+                    );
                 }
         );
     }

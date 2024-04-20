@@ -14,6 +14,18 @@ public enum TranslationKeys {
     EDITOR_PRIZE_ITEM_NAME("editor.representative-item.name", "name"),
     EDITOR_PRIZE_ITEM_LORE("editor.representative-item.lore", "lore"),
 
+    EDITOR_OPTION_CLAIMED_ITEM_NAME("editor.claimed-option-item.name"),
+    EDITOR_OPTION_CLAIMED_ITEM_LORE("editor.claimed-option-item.lore"),
+
+    EDITOR_OPTION_DISPLAY_NAME_ITEM_NAME("editor.display-name-option-item.name"),
+    EDITOR_OPTION_DISPLAY_NAME_ITEM_LORE("editor.display-name-option-item.lore", "current"),
+
+    EDITOR_OPTION_PLAY_TIME_ITEM_NAME("editor.play-time-option-item.name"),
+    EDITOR_OPTION_PLAY_TIME_ITEM_LORE("editor.play-time-option-item.lore", "current"),
+
+    EDITOR_OPTION_COMMANDS_ITEM_NAME("editor.commands-option-item.name"),
+    EDITOR_OPTION_COMMANDS_ITEM_LORE("editor.commands-option-item.lore", "current"),
+
     EDITOR_PROMPT_INPUT("editor.prompt_input", "subtitle");
 
     private static @Nullable Config messagesConfig;

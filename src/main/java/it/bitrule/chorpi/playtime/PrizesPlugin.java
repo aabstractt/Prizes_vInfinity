@@ -3,6 +3,7 @@ package it.bitrule.chorpi.playtime;
 import cn.nukkit.plugin.PluginBase;
 import it.bitrule.chorpi.playtime.listener.PlayerJoinListener;
 import it.bitrule.chorpi.playtime.listener.PlayerQuitListener;
+import it.bitrule.chorpi.playtime.registry.EditorRegistry;
 import it.bitrule.chorpi.playtime.registry.PrizesRegistry;
 import lombok.NonNull;
 
@@ -26,6 +27,7 @@ public final class PrizesPlugin extends PluginBase {
         TranslationKeys.adjustIntern();
 
         PrizesRegistry.getInstance().loadAll(this);
+        EditorRegistry.getInstance().adjustIntern();
 
         this.getServer().getPluginManager().registerEvents(new PlayerJoinListener(), this);
         this.getServer().getPluginManager().registerEvents(new PlayerQuitListener(), this);

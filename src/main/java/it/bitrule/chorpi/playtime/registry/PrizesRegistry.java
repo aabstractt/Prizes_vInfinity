@@ -5,7 +5,6 @@ import cn.nukkit.utils.Config;
 import cn.nukkit.utils.ConfigSection;
 import it.bitrule.chorpi.playtime.PrizesPlugin;
 import it.bitrule.chorpi.playtime.prize.Prize;
-import it.bitrule.chorpi.playtime.prize.editor.MainPrizesEditorMenu;
 import lombok.Getter;
 import lombok.NonNull;
 
@@ -16,9 +15,12 @@ public final class PrizesRegistry {
 
     @Getter private final static @NonNull PrizesRegistry instance = new PrizesRegistry();
 
+    /**
+     * The prizes registry
+     * Key: the prize name
+     * Value: the prize
+     */
     private final @NonNull Map<String, Prize> prizes = new HashMap<>();
-
-    private final @NonNull MainPrizesEditorMenu mainPrizesEditorMenu = new MainPrizesEditorMenu();
 
     public void loadAll(PrizesPlugin plugin) {
         Config config = new Config(new File(plugin.getDataFolder(), "prizes.yml"), Config.YAML);
@@ -38,8 +40,6 @@ public final class PrizesRegistry {
 
             this.prizes.put(key.toLowerCase(), prize);
         }
-
-        this.mainPrizesEditorMenu.update();
     }
 
     public void saveAll() {

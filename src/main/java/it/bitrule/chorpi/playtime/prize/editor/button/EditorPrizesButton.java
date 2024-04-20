@@ -4,6 +4,7 @@ import cn.nukkit.Player;
 import cn.nukkit.item.Item;
 import it.bitrule.chorpi.playtime.TranslationKeys;
 import it.bitrule.chorpi.playtime.prize.Prize;
+import it.bitrule.chorpi.playtime.registry.EditorRegistry;
 import it.bitrule.cyrus.server.event.inventory.InventoryClickEvent;
 import it.bitrule.menuapi.object.buttons.Button;
 import it.bitrule.menuapi.object.buttons.ButtonClickable;
@@ -32,8 +33,19 @@ public final class EditorPrizesButton implements Button, ButtonClickable, Button
 
     @Override
     public boolean onClick(@NonNull MenuViewer menuViewer, @NonNull InventoryClickEvent ev) {
-        // TODO: Open the options editor for this prize
-        return false;
+        Player source = menuViewer.toPlayer();
+        if (source == null || !source.isOnline()) return true;
+
+        EditorRegistry.getInstance().registerEditingPrize(
+                source.getLoginChainData().getXUID(),
+                this.prize.getName()
+        );
+
+        EditorRegistry.getInstance()
+                .getOptionsPrizeEditorMenu()
+                .open(source, 1);
+
+        return true;
     }
 
     @Override
