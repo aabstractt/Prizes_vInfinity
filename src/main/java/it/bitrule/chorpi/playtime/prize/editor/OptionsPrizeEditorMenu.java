@@ -1,7 +1,7 @@
 package it.bitrule.chorpi.playtime.prize.editor;
 
 import cn.nukkit.Player;
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.ItemBed;
 import it.bitrule.chorpi.playtime.prize.editor.button.options.*;
 import it.bitrule.chorpi.playtime.registry.EditorRegistry;
@@ -15,7 +15,7 @@ import lombok.NonNull;
 public final class OptionsPrizeEditorMenu extends InventoryMenu implements InventoryClosable {
 
     public OptionsPrizeEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, "Prizes Editor");
+        super(FakeInventoryType.DOUBLE_CHEST, "Prizes Editor");
     }
 
     public void adjustIntern() {

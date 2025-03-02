@@ -1,6 +1,6 @@
 package it.bitrule.chorpi.playtime.prize.editor;
 
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.utils.TextFormat;
 import it.bitrule.chorpi.playtime.prize.Prize;
 import it.bitrule.chorpi.playtime.prize.editor.button.EmptyPlayTimeButton;
@@ -16,7 +16,7 @@ import java.util.function.BiFunction;
 public final class PreviewPrizeMenu extends InventoryMenu {
 
     public PreviewPrizeMenu() {
-        super(InventoryType.DOUBLE_CHEST, TextFormat.YELLOW + "PlayTime rewards");
+        super(FakeInventoryType.DOUBLE_CHEST, TextFormat.YELLOW + "PlayTime rewards");
     }
 
     public void adjustIntern() {

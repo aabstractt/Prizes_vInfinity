@@ -14,8 +14,7 @@ import it.bitrule.plorex.commands.abstraction.MainCommand;
 import it.bitrule.plorex.commands.abstraction.argument.spec.ArgumentSpec;
 import it.bitrule.plorex.commands.util.Predicates;
 import lombok.NonNull;
-
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public final class PrizesPlugin extends PluginBase {
 

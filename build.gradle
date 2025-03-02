@@ -20,14 +20,19 @@ repositories {
 }
 
 dependencies {
-    compileOnly libs.mot.get()
+    compileOnly files("lib/powernukkitx.jar")
+
+    implementation libs.googleCollections.get()
+
     compileOnly libs.chorpi.get()
     compileOnly libs.lombok.get()
     compileOnly libs.menuapi.get()
     compileOnly libs.miwiklark.get()
+    compileOnly libs.gson.get()
     compileOnly libs.annotations.get()
+
     compileOnly libs.stray.common.get()
-    compileOnly libs.fakeinventories.get()
+    compileOnly libs.stray.utils.get()
     compileOnly libs.nukkitCommandApi.get()
 
     testCompileOnly libs.lombok.get()

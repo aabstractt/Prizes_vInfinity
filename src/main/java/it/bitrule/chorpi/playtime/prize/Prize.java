@@ -6,8 +6,8 @@ import com.google.common.collect.ImmutableMap;
 import lombok.Data;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.jetbrains.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.*;
 
 @RequiredArgsConstructor @Data
@@ -85,7 +85,7 @@ public final class Prize {
      * @return the item
      */
     public static @NonNull Item readItem(@NonNull Map<String, Object> map) {
-        Item item = Item.get((int) map.get("id"), (int) map.get("meta"));
+        Item item = Item.get((String) map.get("id"), (int) map.get("meta"));
 
         List<Map<String, Object>> enchantments = (List<Map<String, Object>>) map.get("enchantments");
         for (Map<String, Object> enchantment : enchantments) {

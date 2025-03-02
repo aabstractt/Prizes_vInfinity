@@ -1,16 +1,16 @@
 package it.bitrule.chorpi.playtime.prize.editor;
 
 import cn.nukkit.Player;
-import cn.nukkit.block.BlockID;
+import cn.nukkit.block.BlockGreenStainedGlassPane;
+import cn.nukkit.inventory.HumanInventory;
 import cn.nukkit.inventory.Inventory;
-import cn.nukkit.inventory.InventoryType;
-import cn.nukkit.inventory.PlayerInventory;
+import cn.nukkit.inventory.fake.FakeInventory;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemDye;
 import cn.nukkit.item.enchantment.Enchantment;
 import cn.nukkit.utils.DyeColor;
 import cn.nukkit.utils.TextFormat;
-import com.nukkitx.fakeinventories.inventory.FakeInventory;
 import it.bitrule.chorpi.playtime.prize.Prize;
 import it.bitrule.chorpi.playtime.prize.editor.button.EditPreviewButton;
 import it.bitrule.chorpi.playtime.prize.editor.button.EditorPrizesButton;
@@ -29,7 +29,7 @@ import java.util.function.Function;
 public final class MainPrizesEditorMenu extends InventoryMenu implements InventoryClickable {
 
     public MainPrizesEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, "Prizes Editor");
+        super(FakeInventoryType.DOUBLE_CHEST, "Prizes Editor");
     }
 
     /**
@@ -75,7 +75,7 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
         Inventory sourceInventory = ev.getSourceInventory();
         Inventory targetInventory = ev.getTargetInventory();
 
-        if (!(sourceInventory instanceof PlayerInventory) || !(targetInventory instanceof FakeInventory)) {
+        if (!(sourceInventory instanceof HumanInventory) || !(targetInventory instanceof FakeInventory)) {
             ev.setCancelled();
 
             return;
@@ -111,7 +111,7 @@ public final class MainPrizesEditorMenu extends InventoryMenu implements Invento
     }
 
     public static @NonNull Item glass() {
-        Item item = Item.get(BlockID.STAINED_GLASS_PANE, DyeColor.GREEN.getWoolData())
+        Item item = new BlockGreenStainedGlassPane().toItem()
                 .setCustomName(TextFormat.RED.toString());
         item.addEnchantment(Enchantment.getEnchantment(Enchantment.ID_FIRE_ASPECT));
 

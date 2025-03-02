@@ -2,7 +2,7 @@ package it.bitrule.chorpi.playtime.prize.editor;
 
 import cn.nukkit.Player;
 import cn.nukkit.Server;
-import cn.nukkit.inventory.InventoryType;
+import cn.nukkit.inventory.fake.FakeInventoryType;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemBed;
 import it.bitrule.chorpi.playtime.PrizesPlugin;
@@ -20,7 +20,7 @@ import lombok.NonNull;
 public final class PreviewPrizeEditorMenu extends InventoryMenu implements InventoryClickable {
 
     public PreviewPrizeEditorMenu() {
-        super(InventoryType.DOUBLE_CHEST, "Prizes Editor");
+        super(FakeInventoryType.DOUBLE_CHEST, "Prizes Editor");
     }
 
     /**
@@ -70,7 +70,7 @@ public final class PreviewPrizeEditorMenu extends InventoryMenu implements Inven
                         () -> {
                             MainPrizesEditorMenu.updateSlot(
                                     currentSessionMenu.getInventoryMenu(),
-                                    viewer -> ((EmptyPrizeButton) button).isShowing() ? button.toNukkitItem(viewer) : Item.AIR_ITEM,
+                                    viewer -> ((EmptyPrizeButton) button).isShowing() ? button.toNukkitItem(viewer) : Item.AIR,
                                     slot
                             );
 
